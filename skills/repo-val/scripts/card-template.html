@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1200">
+<title>{{REPO_NAME}} — Repo Valuation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    width: 1200px;
+    height: 675px;
+    overflow: hidden;
+    font-family: 'Bricolage Grotesque', sans-serif;
+    background: #09090b;
+    color: #a1a1aa;
+    position: relative;
+  }
+
+  /* Radial depth gradient */
+  body::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 70% at 35% 50%, #0c0c0e 0%, #09090b 60%, #050507 100%);
+    z-index: 0;
+  }
+
+  /* SVG noise overlay */
+  body::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 256px 256px;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .card {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ── Header ── */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 38px 56px 30px;
+  }
+
+  .header-rule {
+    margin: 0 56px;
+    border: none;
+    height: 1px;
+    background: linear-gradient(90deg, #27272a 0%, #3f3f46 50%, #27272a 100%);
+  }
+
+  .repo-id {
+    font-size: 19px;
+    font-weight: 700;
+    color: #fafafa;
+    letter-spacing: -0.3px;
+  }
+
+  .repo-id .owner {
+    color: #52525b;
+    font-weight: 500;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 16px;
+    border-radius: 100px;
+    background: linear-gradient(135deg, #1c1c1f, #18181b);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.04), 0 1px 3px rgba(0,0,0,0.3);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #a1a1aa;
+  }
+
+  .badge .dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #f59e0b;
+    box-shadow: 0 0 6px rgba(245,158,11,0.4);
+  }
+
+  /* ── Main content: two columns ── */
+  .content {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+  }
+
+  /* Left hero column — 60% */
+  .hero {
+    width: 60%;
+    padding: 36px 0 28px 56px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .valuation-rule {
+    width: 64px;
+    border: none;
+    height: 1px;
+    background: #3f3f46;
+    margin-bottom: 16px;
+  }
+
+  .valuation-label {
+    font-size: 10px;
+    font-weight: 700;
+    color: #52525b;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .valuation-amount {
+    font-family: 'Instrument Serif', serif;
+    font-size: 120px;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -4px;
+    margin-bottom: 12px;
+    background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 40%, #fef3c7 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .valuation-sub {
+    font-size: 15px;
+    font-weight: 500;
+    color: #52525b;
+    margin-bottom: 28px;
+    letter-spacing: -0.2px;
+  }
+
+  .valuation-sub .highlight {
+    color: #71717a;
+    font-weight: 600;
+  }
+
+  /* Quote — magazine pull-quote */
+  .vibe-quote {
+    position: relative;
+    max-width: 420px;
+    padding-left: 4px;
+  }
+
+  .vibe-quote .deco-mark {
+    font-family: 'Instrument Serif', serif;
+    font-size: 56px;
+    line-height: 1;
+    color: #3f3f46;
+    display: block;
+    margin-bottom: -8px;
+    margin-left: -4px;
+  }
+
+  .vibe-quote .quote-text {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: 21px;
+    color: #d4d4d8;
+    line-height: 1.5;
+  }
+
+  /* Right metrics column — 40% */
+  .sidebar {
+    width: 40%;
+    padding: 32px 56px 28px 36px;
+    border-left: 1px solid #1c1c1f;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0;
+  }
+
+  .metric {
+    padding: 20px 0;
+  }
+
+  .metric + .metric {
+    border-top: 1px solid #1a1a1e;
+  }
+
+  .metric-label {
+    font-size: 10px;
+    font-weight: 700;
+    color: #52525b;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .metric-big {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: #fafafa;
+    letter-spacing: -0.8px;
+    line-height: 1.15;
+  }
+
+  .metric-big .unit {
+    font-size: 14px;
+    font-weight: 600;
+    color: #52525b;
+    letter-spacing: 0;
+  }
+
+  .metric-detail {
+    font-size: 12px;
+    color: #3f3f46;
+    font-weight: 500;
+    margin-top: 3px;
+  }
+
+  /* Dot grid score visualization */
+  .dot-grid {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .dot-grid .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #27272a;
+  }
+
+  .dot-grid .dot.filled {
+    background: #f59e0b;
+  }
+
+  /* $/Star flavor text */
+  .metric-flavor {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: 13px;
+    color: #52525b;
+    margin-top: 5px;
+    line-height: 1.4;
+  }
+
+  /* ── Footer ── */
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 56px;
+    border-top: 1px solid #18181b;
+  }
+
+  .assumptions {
+    font-size: 11px;
+    color: #3f3f46;
+    line-height: 1.5;
+    max-width: 700px;
+    font-weight: 500;
+  }
+
+  .branding {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: #52525b;
+    letter-spacing: -0.3px;
+    flex-shrink: 0;
+  }
+
+  .branding .sep {
+    color: #3f3f46;
+    margin-right: 6px;
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <!-- Header -->
+    <div class="header">
+      <div class="repo-id">
+        <span class="owner">{{REPO_OWNER}} /</span> {{REPO_NAME}}
+      </div>
+      <div class="badge">
+        <span class="dot"></span>
+        {{FUNDING_ROUND}}
+      </div>
+    </div>
+    <hr class="header-rule">
+
+    <!-- Two-column content -->
+    <div class="content">
+      <!-- Left: Hero valuation + quote -->
+      <div class="hero">
+        <hr class="valuation-rule">
+        <div class="valuation-label">Estimated Rebuild Cost</div>
+        <div class="valuation-amount">{{VALUATION}}</div>
+        <div class="valuation-sub">{{TIME_ESTIMATE}} · <span class="highlight">{{TEAM_SIZE}}</span> · {{LOC}} lines</div>
+        <div class="vibe-quote">
+          <span class="deco-mark">&ldquo;</span>
+          <span class="quote-text">{{VIBE_QUOTE}}</span>
+        </div>
+      </div>
+
+      <!-- Right: Typographic data sidebar -->
+      <div class="sidebar">
+        <div class="metric">
+          <div class="metric-label">Complexity</div>
+          <div class="metric-big">{{COMPLEXITY}}<span class="unit"> /10</span></div>
+          <div class="dot-grid">
+            {{COMPLEXITY_DOTS}}
+          </div>
+          <div class="metric-detail">{{COMPLEXITY_LABEL}}</div>
+        </div>
+
+        <div class="metric">
+          <div class="metric-label">$/Star</div>
+          <div class="metric-big">{{COST_PER_STAR}}</div>
+          <div class="metric-flavor">{{COST_PER_STAR_FLAVOR}}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <div class="assumptions">{{ASSUMPTIONS}}</div>
+      <div class="branding"><span class="sep">·</span>vibe-cost</div>
+    </div>
+  </div>
+</body>
+</html>
